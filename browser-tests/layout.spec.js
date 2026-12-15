@@ -28,6 +28,28 @@ test("short landscape viewports keep the entire mobile menu reachable", async ({
   await expect(contact).toBeInViewport({ ratio: 1 });
 });
 
+test("mobile work surfaces project details early and keeps the Engineering Lab optional", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Try the Engineering Lab" });
+  const lab = page.getByRole("complementary", { name: "Engineering lab" });
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(lab).toBeHidden();
+  await toggle.click();
+  await expect(lab.getByText("AI & Automation projects")).toBeVisible();
+  await page.getByRole("button", { name: "Hide Engineering Lab" }).click();
+  await expect(lab).toBeHidden();
+
+  await page.getByRole("link", { name: "Explore my work" }).click();
+  await expect(page.getByRole("heading", { name: "Cafe Management System" })).toBeInViewport();
+  await expect(page.getByRole("button", { name: "View case study for Cafe Management System" })).toBeInViewport();
+  for (const name of [/PACEFORM’s lime-green/, /BrewOS’s exploded/]) {
+    const screenshot = page.getByRole("img", { name });
+    await screenshot.scrollIntoViewIfNeeded();
+    await expect(screenshot).toHaveJSProperty("naturalWidth", 1440);
+  }
+});
+
 test("case studies fit narrow screens and keep long content scrollable", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 480 });
   await page.goto("/");

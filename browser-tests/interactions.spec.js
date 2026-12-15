@@ -45,6 +45,8 @@ test("engineering focus opens working demos and the theme survives reload", asyn
   await expect(backend).toHaveAttribute("aria-pressed", "true");
   await expect(focus.getByRole("button", { name: "Frontend focus" })).toHaveAttribute("aria-pressed", "false");
   await expect(stack.getByText("Database-backed APIs with FastAPI and PostgreSQL.")).toBeVisible();
+  await stack.getByRole("button", { name: "Run", exact: true }).click();
+  await expect(stack.locator("code")).toContainText('"AI & Automation": 2');
   await stack.getByRole("combobox", { name: "Demo endpoint" }).selectOption("/training");
   await stack.getByRole("button", { name: "Run", exact: true }).click();
   await expect(stack.getByText("200 OK")).toBeVisible();

@@ -40,6 +40,10 @@ export const projects = [
     title: "PACEFORM Sports Drink",
     category: "Frontend",
     status: "Brand concept",
+    screenshot: {
+      url: new URL("../assets/paceform-preview.jpg", import.meta.url).href,
+      alt: "PACEFORM’s lime-green sports drink bottle on a floodlit running track",
+    },
     description: "A sports drink launch site with a 3D product story that takes visitors from the bottle to the pour across seven scroll-driven chapters.",
     stack: ["React", "TypeScript", "React Three Fiber", "GSAP", "Vite"],
     features: [
@@ -55,6 +59,10 @@ export const projects = [
     title: "BrewOS",
     category: "Frontend",
     status: "In progress",
+    screenshot: {
+      url: new URL("../assets/brewos-preview.jpg", import.meta.url).href,
+      alt: "BrewOS’s exploded espresso machine with the portafilter and steam wand labeled",
+    },
     description: "A coffee-platform landing page with an interactive 3D espresso machine and a simulated ordering flow.",
     stack: ["Next.js", "TypeScript", "Three.js", "GSAP"],
     features: [

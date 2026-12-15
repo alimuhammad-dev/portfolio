@@ -3,11 +3,10 @@ import {
   Braces, CodeXml, Database, Monitor, Play, Smartphone, Sparkles, Terminal,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { modules, projects } from "../data.js";
+import { modules, projectCategories, projects } from "../data.js";
 
-const categories = ["Frontend", "Backend", "Full-Stack"];
 const projectCounts = Object.fromEntries(
-  categories.map((category) => [
+  projectCategories.map((category) => [
     category, projects.filter((project) => project.category === category).length,
   ]),
 );
@@ -50,7 +49,7 @@ function InterfaceDemo() {
           </div>
           <div className="lab-preview-content">
             <div className="lab-preview-projects">
-              {categories.map((category) => (
+              {projectCategories.map((category) => (
                 <div key={category} className="lab-preview-metric">
                   <span>{category} projects</span>
                   <strong>{projectCounts[category]}</strong>
@@ -138,8 +137,8 @@ function BriefDemo() {
           </div>
           {brief === "portfolio" ? (
             <p>
-              The portfolio includes {projectCounts.Frontend} frontend, {projectCounts.Backend} backend and
-              {" "}{projectCounts["Full-Stack"]} full-stack projects, including systems for restaurant ordering and inventory.
+              The portfolio includes {projectCounts.Frontend} frontend, {projectCounts.Backend} backend,
+              {" "}{projectCounts["Full-Stack"]} full-stack and {projectCounts["AI & Automation"]} AI and automation projects.
             </p>
           ) : (
             <p>
@@ -183,7 +182,7 @@ export default function EngineeringStack() {
   const Demo = layer.Demo;
 
   return (
-    <aside className="engineering-lab" data-layer={layer.id} aria-labelledby="engineering-lab-title">
+    <aside id="engineering-lab" className="engineering-lab" data-layer={layer.id} aria-labelledby="engineering-lab-title">
       <div className="lab-header">
         <h2 id="engineering-lab-title"><Terminal size={17} aria-hidden="true" /> Engineering lab</h2>
         <span className="lab-status">Local demo</span>

@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { profile } from "../data.js";
 import EngineeringStack from "./EngineeringStack.jsx";
 import Icon from "./Icon.jsx";
 
 export default function Hero() {
+  const [labOpen, setLabOpen] = useState(false);
+
   return (
     <section id="home" className="hero" aria-labelledby="hero-title">
       <div className="hero-copy">
@@ -26,7 +29,19 @@ export default function Hero() {
           </a>
         </div>
       </div>
-      <EngineeringStack />
+      <div className="hero-lab" data-expanded={labOpen}>
+        <button
+          className="button button-secondary hero-lab-toggle"
+          type="button"
+          aria-expanded={labOpen}
+          aria-controls="engineering-lab"
+          onClick={() => setLabOpen((open) => !open)}
+        >
+          {labOpen ? "Hide Engineering Lab" : "Try the Engineering Lab"}
+          <Icon name="chevron" size={18} />
+        </button>
+        <EngineeringStack />
+      </div>
     </section>
   );
 }

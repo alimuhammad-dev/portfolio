@@ -144,6 +144,8 @@
 
   .actions, .contact-actions { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 1.6rem; }
   .hero .button, .contact .button { min-height: 50px; padding-inline: 1.05rem; }
+  .hero-lab { width: min(100%, 37rem); justify-self: end; }
+  .hero-lab .hero-lab-toggle { display: none; }
 
   @keyframes reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
@@ -189,8 +191,13 @@
 
     .navigation nav.open { display: flex; }
     .navigation nav a { min-height: 47px; }
-    .hero { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
     .hero h1 { font-size: clamp(2.25rem, 10.15vw, 5.6rem); }
+    .hero-lab { justify-self: start; }
+    .hero-lab .hero-lab-toggle { display: flex; justify-content: space-between; width: 100%; }
+    .hero-lab[data-expanded="false"] .engineering-lab { display: none; }
+    .hero-lab[data-expanded="true"] .engineering-lab { margin-top: 0.75rem; }
+    .hero-lab-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
   }
 
   @media (max-width: 500px) {

@@ -10,13 +10,12 @@ export default function ProjectCard({ project, onSelect }) {
       initial={reduceMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduceMotion ? 0 : 0.23, ease: "easeOut" }}>
-      <ProjectPreview project={project} />
       <div className="project-body">
+        <h3>{project.title}</h3>
         <p className="project-meta eyebrow">
           <span>{project.category}</span>
           <span className="project-status">{project.status}</span>
         </p>
-        <h3>{project.title}</h3>
         <p className="project-description">{project.description}</p>
         <Tags items={project.stack} />
         <button
@@ -25,9 +24,10 @@ export default function ProjectCard({ project, onSelect }) {
           aria-label={`View case study for ${project.title}`}
           onClick={() => onSelect(project)}
         >
-          View case study <span><Icon name="arrowUpRight" size={19} /></span>
+          View case study <span><Icon name="chevronRight" size={19} /></span>
         </button>
       </div>
+      <ProjectPreview project={project} />
     </motion.article>
   );
 }

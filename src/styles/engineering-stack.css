@@ -285,6 +285,4 @@
     .lab-stage { padding-inline: 0.5rem; }
     .lab-preview-browser { width: 94%; }
   }
-
-  @media (min-width: 801px) { .engineering-lab { justify-self: end; } }
 }

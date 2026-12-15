@@ -1,5 +1,5 @@
 import {
-  ArrowDown, ArrowUp, ArrowUpRight, Check, ChevronDown, Code2, Copy, Download,
+  ArrowDown, ArrowUp, ArrowUpRight, Check, ChevronDown, ChevronRight, Code2, Copy, Download,
   Mail, Menu, Moon, Search, Server, Sparkles, Sun, Wrench, X,
 } from "lucide-react";
 
@@ -9,6 +9,7 @@ const icons = {
   arrowUpRight: ArrowUpRight,
   check: Check,
   chevron: ChevronDown,
+  chevronRight: ChevronRight,
   close: X,
   code: Code2,
   copy: Copy,

@@ -33,7 +33,7 @@ export default function Work({ onSelectProject }) {
       <SectionHeading
         id="work-title"
         label="Portfolio"
-        description="Try a storefront, inspect a sample API response, or open a case study for the implementation details."
+        description="Browse case studies and try interactive project previews."
       >
         Selected <em>work.</em>
       </SectionHeading>

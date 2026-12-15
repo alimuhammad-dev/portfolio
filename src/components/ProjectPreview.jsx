@@ -169,6 +169,21 @@ const previews = {
 };
 
 export default function ProjectPreview({ project }) {
+  const { screenshot } = project;
+  if (screenshot) {
+    return (
+      <img
+        className="project-screenshot"
+        src={screenshot.url}
+        alt={screenshot.alt}
+        width={1440}
+        height={900}
+        loading="lazy"
+        decoding="async"
+      />
+    );
+  }
+
   const Preview = previews[project.type];
   if (!Preview) return null;
 

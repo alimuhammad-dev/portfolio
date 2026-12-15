@@ -38,25 +38,11 @@
     --plate-night: #392720;
   }
 
-  .project-demo[data-demo="orders"] {
-    --plate-ink: #164d47;
-    --plate-tint: #b6cec0;
-    --plate-bright: #9cd4be;
-    --plate-night: #20332d;
-  }
-
   .project-demo[data-demo="cafe"] {
     --plate-ink: #475124;
     --plate-tint: #d0d5ac;
     --plate-bright: #c9d889;
     --plate-night: #2c3220;
-  }
-
-  .project-demo[data-demo="weather"] {
-    --plate-ink: #154b5b;
-    --plate-tint: #a8cfce;
-    --plate-bright: #93d2d0;
-    --plate-night: #213238;
   }
 
   .project-demo[data-demo="inventory"] {
@@ -227,25 +213,6 @@
   .demo-cart p { color: var(--demo-text); font-variant-numeric: tabular-nums; }
   .demo-cart strong { font-weight: 750; }
   .demo-cart button { padding-inline: 0.65rem; }
-
-  .demo-weather-controls {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 44px;
-    gap: 0.45rem;
-  }
-
-  .demo-weather {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    min-height: 64px;
-    gap: 0.15rem 0.65rem;
-    color: var(--demo-text);
-    line-height: 1.15;
-  }
-
-  .demo-weather svg { color: var(--demo-accent); }
-  .demo-weather strong { font: 700 clamp(2rem, 4vw, 2.8rem)/1 var(--display-font); letter-spacing: -0.075em; }
 
   .demo-task-top {
     display: flex;

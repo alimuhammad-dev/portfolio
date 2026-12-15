@@ -31,7 +31,7 @@ test("short landscape viewports keep the entire mobile menu reachable", async ({
 test("case studies fit narrow screens and keep long content scrollable", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 480 });
   await page.goto("/");
-  await page.getByRole("button", { name: "View case study for Products Management API" }).click();
+  await page.getByRole("button", { name: "View case study for PACEFORM Sports Drink" }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
   const fits = await dialog.evaluate(element => {
@@ -43,4 +43,6 @@ test("case studies fit narrow screens and keep long content scrollable", async (
   const lastParagraph = dialog.locator("p").last();
   await lastParagraph.scrollIntoViewIfNeeded();
   await expect(lastParagraph).toBeInViewport({ ratio: 1 });
+  await expect(dialog.getByRole("link", { name: "View private GitHub repository" }))
+    .toHaveAttribute("href", "https://github.com/alimuhammad-dev/sports-drink");
 });

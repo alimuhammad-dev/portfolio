@@ -1,14 +1,11 @@
 import { useState } from "react";
 import {
   ChevronDown,
-  Cloud,
-  CloudRain,
   Code2,
   Layers3,
   ListChecks,
   Plus,
   ShoppingBag,
-  Sun,
   Terminal,
 } from "lucide-react";
 
@@ -16,22 +13,14 @@ const responses = {
   "GET /products": { items: ["Olive oil", "Basmati rice"], total: 2 },
   "GET /categories": { items: ["Pantry", "Grains"], total: 2 },
   "GET /products?page=2": { page: 2, items: ["Green tea"] },
-  "POST /products": { id: 18, name: "Green tea", stock: 20 },
   "PATCH /products/{id}": { id: 18, stock: 24, updated: true },
   "GET /orders": { orders: [104, 105], total: 2 },
   "POST /orders": { id: 106, status: "pending" },
-  "PATCH /orders/{id}": { id: 106, status: "delivered" },
 };
 
 const products = [
   { id: "notebook", title: "Notebook", price: 12, mark: "N" },
   { id: "desk-cup", title: "Desk cup", price: 16, mark: "C" },
-];
-
-const samples = [
-  { city: "Islamabad", temperature: 24, condition: "Clear skies", icon: Sun },
-  { city: "Karachi", temperature: 28, condition: "Partly cloudy", icon: Cloud },
-  { city: "Lahore", temperature: 21, condition: "Light rain", icon: CloudRain },
 ];
 
 const portfolioSections = {
@@ -118,32 +107,6 @@ function StorePreview() {
   );
 }
 
-function WeatherPreview() {
-  const [selected, setSelected] = useState("0");
-  const [fahrenheit, setFahrenheit] = useState(false);
-  const { city, temperature, condition, icon: WeatherIcon } = samples[selected];
-  const degrees = fahrenheit ? Math.round(temperature * 9 / 5 + 32) : temperature;
-
-  return (
-    <DemoFrame icon={Cloud} title="Weather">
-      <div className="demo-weather-controls">
-        <DemoSelect label="Forecast city" value={selected} onChange={setSelected}>
-          {samples.map((sample, index) => <option key={sample.city} value={index}>{sample.city}</option>)}
-        </DemoSelect>
-        <button type="button" aria-label="Display temperature in Fahrenheit" aria-pressed={fahrenheit}
-          onClick={() => setFahrenheit(!fahrenheit)}>
-          °F
-        </button>
-      </div>
-      <output className="demo-weather" aria-label={`Sample conditions in ${city}`}>
-        <WeatherIcon size={34} aria-hidden="true" />
-        <strong>{degrees}°{fahrenheit ? "F" : "C"}</strong>
-        <span>{condition}</span>
-      </output>
-    </DemoFrame>
-  );
-}
-
 function CafePreview() {
   const stages = ["Queued", "Preparing", "Ready to serve"];
   const [stage, setStage] = useState(0);
@@ -199,10 +162,8 @@ function PortfolioPreview() {
 
 const previews = {
   api: EndpointPreview,
-  orders: EndpointPreview,
   shop: StorePreview,
   inventory: InventoryPreview,
-  weather: WeatherPreview,
   cafe: CafePreview,
   portfolio: PortfolioPreview,
 };

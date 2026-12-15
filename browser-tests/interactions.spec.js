@@ -8,15 +8,21 @@ test("project search combines with filters and recovers from empty results", asy
 
   await projects.getByRole("button", { name: "Backend", exact: true }).click();
   await search.fill("postgresql fastapi");
-  await expect(results).toHaveText("1 project");
+  await expect(results).toHaveText("2 projects");
   await expect(projects.getByRole("heading", { name: "Noor Foods API" })).toBeVisible();
+  await expect(projects.getByRole("heading", { name: "Python Course Projects" })).toBeVisible();
 
   await search.fill("React");
   await expect(projects.getByRole("heading", { name: "No matching projects" })).toBeVisible();
   await projects.getByRole("button", { name: "Show all projects" }).click();
   await expect(search).toBeFocused();
   await expect(search).toHaveValue("");
-  await expect(results).toHaveText("8 projects");
+  await expect(results).toHaveText("10 projects");
+
+  await projects.getByRole("button", { name: "AI & Automation", exact: true }).click();
+  await expect(results).toHaveText("2 projects");
+  await expect(projects.getByRole("heading", { name: "Interactive Analytics Dashboard" })).toBeVisible();
+  await expect(projects.getByRole("heading", { name: "Universal File Converter" })).toBeVisible();
 
   await projects.getByRole("button", { name: "Full-Stack", exact: true }).click();
   await expect(results).toHaveText("2 projects");

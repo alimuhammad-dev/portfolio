@@ -34,13 +34,20 @@ export default function ProjectDialog({ project, onClose }) {
         </div>
         <h2 id="detail-title">{project.title}</h2>
         <p>{project.description}</p>
-        <h3>Implementation highlights</h3>
+        {project.featured && (
+          <>
+            <h3>Business problem</h3><p>{project.problem}</p>
+            <h3>Proposed solution</h3><p>{project.solution}</p>
+            <h3>My implementation</h3><p>{project.implementation}</p>
+          </>
+        )}
+        <h3>Key features</h3>
         <ul className="project-features">
           {project.features.map((feature) => <li key={feature}>{feature}</li>)}
         </ul>
         <h3>Technology stack</h3>
         <Tags items={project.stack} />
-        <h3>Learning focus</h3>
+        <h3>{project.featured ? "Engineering challenge" : "Learning focus"}</h3>
         <p>{project.lesson}</p>
         {project.url && (
           <a className="text-link" href={project.url} target="_blank" rel="noopener">

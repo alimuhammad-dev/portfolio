@@ -31,7 +31,7 @@
     letter-spacing: -0.085em;
   }
 
-  .brand-mark span { color: var(--poster); }
+  .brand-mark span { color: var(--accent-text); }
   .brand-name {
     font: 700 0.94rem/1 var(--display-font);
     white-space: nowrap;
@@ -141,6 +141,12 @@
     font-size: clamp(1rem, 1.5vw, 1.15rem);
     line-height: 1.68;
   }
+
+  .hero-role { color: var(--poster-ink); font-weight: 650; line-height: 1.4; margin-bottom: 0.8rem; }
+  .hero-tools { color: var(--poster-display); margin-top: 1.15rem; font: 0.79rem/1.6 var(--mono-font); }
+  .hero-links { display: flex; gap: 1.3rem; margin-top: 0.55rem; }
+  .hero-links a { display: inline-flex; gap: 0.35rem; align-items: center; min-height: 44px; font-size: 0.85rem; }
+  .hero-links a:hover { text-decoration: underline; }
 
   .actions, .contact-actions { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 1.6rem; }
   .hero .button, .contact .button { min-height: 50px; padding-inline: 1.05rem; }

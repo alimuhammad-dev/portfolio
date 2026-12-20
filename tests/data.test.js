@@ -10,7 +10,9 @@ test("projects have unique titles and valid categories", () => {
 });
 test("skills and modules have content", () => {
   assert.ok(skills.every((skill) => skill.items.length));
-  assert.ok(modules.some((module) => module.status === "In progress"));
+  assert.equal(modules.length, 8);
+  assert.ok(modules.some((module) => module.status === "Currently learning"));
+  assert.ok(modules.some((module) => module.status === "Upcoming"));
 });
 
 test("project and profile links use HTTPS without embedded credentials", () => {

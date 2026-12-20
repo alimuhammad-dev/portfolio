@@ -9,7 +9,7 @@ test("project search combines with filters and recovers from empty results", asy
   await projects.getByRole("button", { name: "Backend", exact: true }).click();
   await search.fill("postgresql fastapi");
   await expect(results).toHaveText("2 projects");
-  await expect(projects.getByRole("heading", { name: "Noor Foods API" })).toBeVisible();
+  await expect(projects.getByRole("heading", { name: "Noor Foods" })).toBeVisible();
   await expect(projects.getByRole("heading", { name: "Python Course Projects" })).toBeVisible();
 
   await search.fill("React");
@@ -21,7 +21,7 @@ test("project search combines with filters and recovers from empty results", asy
 
   await projects.getByRole("button", { name: "AI & Automation", exact: true }).click();
   await expect(results).toHaveText("2 projects");
-  await expect(projects.getByRole("heading", { name: "Interactive Analytics Dashboard" })).toBeVisible();
+  await expect(projects.getByRole("heading", { name: "AI-Powered Analytics Dashboard" })).toBeVisible();
   await expect(projects.getByRole("heading", { name: "Universal File Converter" })).toBeVisible();
 
   await projects.getByRole("button", { name: "Full-Stack", exact: true }).click();
@@ -35,6 +35,7 @@ test("project search combines with filters and recovers from empty results", asy
 test("engineering focus opens working demos and the theme survives reload", async ({ page }) => {
   await page.goto("/");
   const stack = page.getByRole("complementary", { name: "Engineering lab" });
+  await stack.getByRole("button", { name: "Web focus" }).click();
   await stack.getByRole("button", { name: "Mobile", exact: true }).click();
   await expect(stack.locator("[data-viewport]")).toHaveAttribute("data-viewport", "mobile");
 
@@ -43,14 +44,14 @@ test("engineering focus opens working demos and the theme survives reload", asyn
   await backend.focus();
   await page.keyboard.press("Enter");
   await expect(backend).toHaveAttribute("aria-pressed", "true");
-  await expect(focus.getByRole("button", { name: "Frontend focus" })).toHaveAttribute("aria-pressed", "false");
+  await expect(focus.getByRole("button", { name: "Web focus" })).toHaveAttribute("aria-pressed", "false");
   await expect(stack.getByText("Database-backed APIs with FastAPI and PostgreSQL.")).toBeVisible();
   await stack.getByRole("button", { name: "Run", exact: true }).click();
   await expect(stack.locator("code")).toContainText('"AI & Automation": 2');
   await stack.getByRole("combobox", { name: "Demo endpoint" }).selectOption("/training");
   await stack.getByRole("button", { name: "Run", exact: true }).click();
   await expect(stack.getByText("200 OK")).toBeVisible();
-  await expect(stack.locator("code")).toContainText('"completed"');
+  await expect(stack.locator("code")).toContainText('"Currently learning"');
 
   const theme = page.getByRole("button", { name: "Light theme" });
   await expect(theme).toHaveAttribute("aria-pressed", "true");
@@ -67,7 +68,7 @@ test("the storefront preview updates its cart and keeps state when it stays visi
   const cart = page.getByRole("group", { name: "Interactive preview for Product List & Cart" });
   await cart.getByRole("button", { name: "Add Notebook to demo cart" }).click();
   await expect(cart.getByText("1 item")).toBeVisible();
-  await page.getByRole("group", { name: "Filter projects" }).getByRole("button", { name: "Frontend" }).click();
+  await page.getByRole("group", { name: "Filter projects" }).getByRole("button", { name: "Web Development" }).click();
   await expect(cart.getByText("$12.00", { exact: false }).last()).toContainText("$12.00");
   await expect(cart.getByText("1 item")).toBeVisible();
   await cart.getByRole("button", { name: "Reset demo cart" }).click();
@@ -85,9 +86,9 @@ test("quick search finds case studies by technology and restores focus on close"
   await input.fill("no-such-stack");
   await expect(menu.getByText(/No results/)).toBeVisible();
   await input.fill("SQLModel");
-  await expect(menu.getByRole("option", { name: /Noor Foods API/ })).toBeVisible();
+  await expect(menu.getByRole("option", { name: /Noor Foods/ })).toBeVisible();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("dialog", { name: "Noor Foods API" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "Noor Foods" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
 

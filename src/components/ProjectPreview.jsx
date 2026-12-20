@@ -123,17 +123,25 @@ function CafePreview() {
   );
 }
 
-function InventoryPreview() {
-  const [stock, setStock] = useState(12);
+export function InventoryPreview() {
+  const [vendor, setVendor] = useState("North");
+  const [ledger, setLedger] = useState({ North: 12, South: 7 });
+  const stock = ledger[vendor];
+  function adjust(amount) {
+    setLedger(previous => ({ ...previous, [vendor]: Math.max(0, previous[vendor] + amount) }));
+  }
   return (
-    <DemoFrame icon={Layers3} title="Stock ledger">
+    <DemoFrame icon={Layers3} title="Sample stock ledger">
+      <DemoSelect label="Sample vendor" value={vendor} onChange={setVendor}>
+        {Object.keys(ledger).map(name => <option key={name} value={name}>{name} warehouse vendor</option>)}
+      </DemoSelect>
       <div className="demo-portfolio" aria-live="polite">
         <strong>House blend / 250 g</strong>
         <p key={stock} className="demo-update">{stock} bags in stock</p>
       </div>
       <div className="demo-portfolio-nav">
-        <button type="button" onClick={() => setStock(count => count + 1)}>Receive one</button>
-        <button type="button" disabled={stock === 0} onClick={() => setStock(count => Math.max(0, count - 1))}>Issue one</button>
+        <button type="button" onClick={() => adjust(1)}>Receive one</button>
+        <button type="button" disabled={stock === 0} onClick={() => adjust(-1)}>Issue one</button>
       </div>
     </DemoFrame>
   );
@@ -160,7 +168,29 @@ function PortfolioPreview() {
   );
 }
 
+export function AnalyticsPreview() {
+  const [metric, setMetric] = useState("Orders");
+  const samples = metric === "Orders" ? [24, 36, 30] : [120, 108, 150];
+  return (
+    <DemoFrame icon={Layers3} title="Sample order analytics">
+      <DemoSelect label="Chart metric" value={metric} onChange={setMetric}>
+        <option>Orders</option><option>Revenue (USD)</option>
+      </DemoSelect>
+      <ul className="sample-chart" aria-label={metric}>
+        {samples.map((value, index) => (
+          <li key={index}>
+            <span>{["Mon", "Tue", "Wed"][index]}</span>
+            <i style={{ width: (value / Math.max(...samples)) * 100 + "%" }} />
+            <b>{value}</b>
+          </li>
+        ))}
+      </ul>
+    </DemoFrame>
+  );
+}
+
 const previews = {
+  analytics: AnalyticsPreview,
   api: EndpointPreview,
   shop: StorePreview,
   inventory: InventoryPreview,

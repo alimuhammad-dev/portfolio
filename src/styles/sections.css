@@ -92,20 +92,7 @@
   .training-status { display: flex; align-items: center; gap: 0.7rem; color: var(--signal); }
   .training > h3 { margin-top: 0.65rem; font-size: clamp(1.55rem, 3vw, 2.3rem); line-height: 1.1; letter-spacing: -0.05em; }
   .training > p:not(.eyebrow) { margin-top: 0.3rem; }
-  .training-progress { display: grid; gap: 0.4rem; margin: 1rem 0 0.65rem; color: var(--muted); font-size: 0.78rem; }
-  .training progress {
-    width: 100%;
-    height: 6px;
-    overflow: hidden;
-    appearance: none;
-    border: 0;
-    border-radius: 6px;
-    background: var(--line);
-    color: var(--accent);
-  }
-  .training progress::-webkit-progress-bar { background: var(--line); }
-  .training progress::-webkit-progress-value { border-radius: 6px; background: var(--signal); }
-  .training progress::-moz-progress-bar { border-radius: 6px; background: var(--signal); }
+  #modules { margin-top: 1rem; }
 
   .module { border-bottom: 1px solid var(--line); }
   .module summary {
@@ -136,18 +123,18 @@
     padding: clamp(1.2rem, 5vw, 3.8rem);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    --text: #fff7e1;
-    --muted: #eee4cb;
-    --accent: #ffd16c;
-    --line: #86a093;
-    --strong-line: #ffeac3;
-    --primary: #f4b94e;
-    --primary-hover: #ffd47b;
-    --accent-text: #211f1a;
-    --surface: #214c40;
-    --surface-raised: #2b584b;
+    --text: #f4f8fc;
+    --muted: #c7d7e7;
+    --accent: #9ae3ed;
+    --line: #758ca4;
+    --strong-line: #aac5dc;
+    --primary: #a2e4ea;
+    --primary-hover: #c1eff1;
+    --accent-text: #142c42;
+    --surface: #203e5e;
+    --surface-raised: #294c70;
     color: var(--text);
-    background: #173e34;
+    background: #16314e;
   }
 
   .contact .contact-panel h2 { font-size: clamp(3rem, 8.5vw, 7.35rem); }

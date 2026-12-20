@@ -5,12 +5,13 @@ import {
 import { motion, useReducedMotion } from "motion/react";
 import { modules, projectCategories, projects } from "../data.js";
 
+import LabExperiments from "./LabExperiments.jsx";
+
 const projectCounts = Object.fromEntries(
   projectCategories.map((category) => [
     category, projects.filter((project) => project.category === category).length,
   ]),
 );
-const completedModules = modules.filter((module) => module.status === "Completed").length;
 
 const deviceOptions = [
   { id: "desktop", label: "Desktop", icon: Monitor },
@@ -56,11 +57,6 @@ function InterfaceDemo() {
                 </div>
               ))}
             </div>
-            <div className="lab-preview-training">
-              <span>Training modules</span>
-              <progress value={completedModules} max={modules.length} aria-label="Training modules completed" />
-              <strong>{completedModules}/{modules.length}</strong>
-            </div>
           </div>
         </div>
       </div>
@@ -70,7 +66,7 @@ function InterfaceDemo() {
 
 const endpoints = {
   "/projects": () => ({ total: projects.length, projects: projectCounts }),
-  "/training": () => ({ completed: completedModules, total: modules.length, inProgress: modules.length - completedModules }),
+  "/training": () => ({ areas: modules.map(({ title, status }) => ({ title, status })) }),
 };
 
 function ApiDemo() {
@@ -137,13 +133,12 @@ function BriefDemo() {
           </div>
           {brief === "portfolio" ? (
             <p>
-              The portfolio includes {projectCounts.Frontend} frontend, {projectCounts.Backend} backend,
+              The portfolio includes {projectCounts["Web Development"]} web development, {projectCounts.Backend} backend,
               {" "}{projectCounts["Full-Stack"]} full-stack and {projectCounts["AI & Automation"]} AI and automation projects.
             </p>
           ) : (
             <p>
-              {completedModules} of {modules.length} training modules are complete.
-              The current focus is database-backed APIs using PostgreSQL, Docker, and SQLModel.
+              Current studies include large language models, agentic AI and retrieval-augmented generation.
             </p>
           )}
         </div>
@@ -153,9 +148,10 @@ function BriefDemo() {
 }
 
 const layers = [
+  { id: "experiments", label: "Demos", icon: Play, Demo: LabExperiments, detail: "Interactive simulations using sample data." },
   {
-    id: "frontend",
-    label: "Frontend",
+    id: "web",
+    label: "Web",
     icon: CodeXml,
     Demo: InterfaceDemo,
     detail: "Responsive interfaces with React and JavaScript.",
@@ -172,7 +168,7 @@ const layers = [
     label: "AI",
     icon: Sparkles,
     Demo: BriefDemo,
-    detail: "Currently training in AI integrations and workflows.",
+    detail: "Rule-based summaries drawn from portfolio data.",
   },
 ];
 

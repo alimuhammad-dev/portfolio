@@ -36,13 +36,13 @@ test("mobile work surfaces project details early and keeps the Engineering Lab o
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(lab).toBeHidden();
   await toggle.click();
-  await expect(lab.getByText("AI & Automation projects")).toBeVisible();
+  await expect(lab.getByText("Order validation")).toBeVisible();
   await page.getByRole("button", { name: "Hide Engineering Lab" }).click();
   await expect(lab).toBeHidden();
 
-  await page.getByRole("link", { name: "Explore my work" }).click();
-  await expect(page.getByRole("heading", { name: "Cafe Management System" })).toBeInViewport();
-  await expect(page.getByRole("button", { name: "View case study for Cafe Management System" })).toBeInViewport();
+  await page.getByRole("link", { name: "Explore Projects" }).click();
+  await expect(page.getByRole("heading", { name: "Noor Foods" })).toBeInViewport();
+  await expect(page.getByRole("button", { name: "View case study for Noor Foods" })).toBeInViewport();
   for (const name of [/PACEFORM’s lime-green/, /BrewOS’s exploded/]) {
     const screenshot = page.getByRole("img", { name });
     await screenshot.scrollIntoViewIfNeeded();
@@ -65,6 +65,6 @@ test("case studies fit narrow screens and keep long content scrollable", async (
   const lastParagraph = dialog.locator("p").last();
   await lastParagraph.scrollIntoViewIfNeeded();
   await expect(lastParagraph).toBeInViewport({ ratio: 1 });
-  await expect(dialog.getByRole("link", { name: "View private GitHub repository" }))
+  await expect(dialog.getByRole("link", { name: "View source on GitHub" }))
     .toHaveAttribute("href", "https://github.com/alimuhammad-dev/sports-drink");
 });

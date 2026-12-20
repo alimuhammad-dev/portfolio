@@ -63,11 +63,11 @@ test("closing a filtered case study restores focus to its project", async ({
   await page.goto("/");
   await page.getByRole("button", { name: "Backend", exact: true }).click();
   const trigger = page.getByRole("button", {
-    name: "View case study for Noor Foods API",
+    name: "View case study for Noor Foods",
   });
   await trigger.click();
   await expect(
-    page.getByRole("dialog", { name: "Noor Foods API" }),
+    page.getByRole("dialog", { name: "Noor Foods" }),
   ).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);

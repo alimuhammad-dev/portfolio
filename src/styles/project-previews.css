@@ -16,10 +16,10 @@
   }
 
   .project-demo {
-    --plate-ink: #624611;
-    --plate-tint: #ead49a;
-    --plate-bright: #ecc66a;
-    --plate-night: #332d20;
+    --plate-ink: #234868;
+    --plate-tint: #d7e8f3;
+    --plate-bright: #95cadd;
+    --plate-night: #182c40;
     --demo-accent: var(--plate-ink);
     --demo-stock: var(--plate-tint);
     --demo-header: var(--plate-ink);
@@ -55,10 +55,10 @@
   }
 
   .project-demo[data-demo="inventory"] {
-    --plate-ink: #713612;
-    --plate-tint: #efbd74;
-    --plate-bright: #f8be79;
-    --plate-night: #382e24;
+    --plate-ink: #205869;
+    --plate-tint: #c8e3e8;
+    --plate-bright: #9fd5df;
+    --plate-night: #18323a;
   }
 
   .project-demo[data-demo="portfolio"] {
@@ -83,6 +83,11 @@
     outline: 2px solid var(--demo-text);
     outline-offset: 3px;
   }
+
+  .sample-chart { display: grid; gap: 0.5rem; padding: 0.6rem; margin: 0; list-style: none; background: var(--demo-inset); }
+  .sample-chart li { display: grid; grid-template-columns: 3ch 1fr 4ch; align-items: center; gap: 0.6rem; font: 0.8rem/1.5 var(--mono-font); }
+  .sample-chart i { height: 0.8rem; background: var(--demo-accent); }
+  .sample-chart b { text-align: right; }
 
   .demo-header {
     display: flex;

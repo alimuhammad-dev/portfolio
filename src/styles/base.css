@@ -13,24 +13,24 @@
 @layer base {
   :root {
     color-scheme: light;
-    --bg: #f4efdf;
-    --surface: #fffaf0;
-    --surface-raised: #e9dfc9;
-    --text: #211f1a;
-    --muted: #5a554a;
-    --line: #bcb29d;
-    --strong-line: #736b5c;
-    --accent: #b83217;
-    --accent-text: #fff8ea;
-    --accent-wash: #f9dfd0;
-    --primary: #a33016;
-    --primary-hover: #83250f;
-    --signal: #185c55;
-    --signal-wash: #cee4d7;
-    --poster: #ee522e;
-    --poster-ink: #171510;
-    --poster-display: #fff6dc;
-    --ochre: #e5b044;
+    --bg: #f0f4f8;
+    --surface: #ffffff;
+    --surface-raised: #e3ebf4;
+    --text: #112842;
+    --muted: #425970;
+    --line: #bac9d8;
+    --strong-line: #667e99;
+    --accent: #195595;
+    --accent-text: #ffffff;
+    --accent-wash: #dcecf9;
+    --primary: #15558f;
+    --primary-hover: #103c69;
+    --signal: #146372;
+    --signal-wash: #d2eced;
+    --poster: #142f51;
+    --poster-ink: #f4f8fc;
+    --poster-display: #89dce6;
+    --ochre: #88cbd9;
     --shadow: 4px 4px 0 var(--line);
     --radius: 4px;
     --header-height: 74px;
@@ -43,24 +43,24 @@
 
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #1d1b18;
-    --surface: #26231e;
-    --surface-raised: #343029;
-    --text: #f6eedb;
-    --muted: #c9bfae;
-    --line: #534b40;
-    --strong-line: #9e907d;
-    --accent: #ff9779;
-    --accent-text: #201613;
-    --accent-wash: #4b2a20;
-    --primary: #ff9779;
-    --primary-hover: #ffb298;
-    --signal: #8ad3bb;
-    --signal-wash: #233c32;
-    --poster: #73301f;
-    --poster-ink: #fff1d9;
-    --poster-display: #ffb67f;
-    --ochre: #e7b35a;
+    --bg: #0d1929;
+    --surface: #14253a;
+    --surface-raised: #20354c;
+    --text: #eaf3fc;
+    --muted: #b4c7d9;
+    --line: #40536a;
+    --strong-line: #839bb3;
+    --accent: #98d5fa;
+    --accent-text: #10253b;
+    --accent-wash: #223e58;
+    --primary: #98d5fa;
+    --primary-hover: #c0e9ff;
+    --signal: #9edee1;
+    --signal-wash: #183f49;
+    --poster: #19385e;
+    --poster-ink: #f4f8fc;
+    --poster-display: #92e2ee;
+    --ochre: #9bcee0;
   }
 
   html {

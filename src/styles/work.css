@@ -66,6 +66,12 @@
 
   .project-count { margin-block: 1rem 0.65rem; }
 
+  .collection-title { margin-block: 1.1rem 0.7rem; font-size: 1.1rem; color: var(--accent); }
+  .project-collection + .project-collection { margin-top: 2.5rem; }
+  @media (min-width: 1060px) {
+    .project-collection:has(+ .project-collection) .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
   .project-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -184,7 +190,7 @@
   }
 
   .project-dialog[open] { animation: projects-appear 190ms ease-out both; }
-  .project-dialog::backdrop { background: #211b15b8; backdrop-filter: blur(5px); }
+  .project-dialog::backdrop { background: #0b192bb8; backdrop-filter: blur(5px); }
   .dialog-content { padding: clamp(1rem, 4vw, 2rem); }
   .dialog-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
   .dialog-toolbar p { color: var(--accent); }

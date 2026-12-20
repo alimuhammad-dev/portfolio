@@ -5,7 +5,6 @@ import SectionHeading from "./SectionHeading.jsx";
 const certificateDate = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
 
 export default function Journey() {
-  const completed = modules.filter((module) => module.status === "Completed").length;
 
   return (
     <section id="journey" className="section" aria-labelledby="journey-title">
@@ -26,11 +25,7 @@ export default function Journey() {
         <article className="training">
           <p className="eyebrow training-status"><span className="status-dot" /> Currently training</p>
           <h3>Forward Deployed Engineer</h3>
-          <p>Edversity</p>
-          <div className="training-progress">
-            <label htmlFor="module-progress">{completed} of {modules.length} modules complete</label>
-            <progress id="module-progress" max={modules.length} value={completed} />
-          </div>
+          <p>Edversity · October 2026 to present</p>
           <div id="modules">
             {modules.map(({ number, title, status, description }) => (
               <details key={number} className="module">
@@ -44,7 +39,7 @@ export default function Journey() {
               </details>
             ))}
           </div>
-          <a className="text-link" href="https://fde-program.edversity.ai/" target="_blank" rel="noopener">
+          <a className="text-link" href="https://fde-program.edversity.ai/lessons/welcome/curriculum" target="_blank" rel="noopener">
             Explore the program <Icon name="arrowUpRight" size={17} />
           </a>
         </article>

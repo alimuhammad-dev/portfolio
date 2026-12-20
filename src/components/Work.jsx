@@ -72,11 +72,17 @@ export default function Work({ onSelectProject }) {
         {visible.length} {visible.length === 1 ? "project" : "projects"}
       </p>
       {visible.length ? (
-        <div className="project-grid">
-          {visible.map((project) => (
-            <ProjectCard key={project.title} project={project} onSelect={onSelectProject} />
-          ))}
-        </div>
+        ["Featured projects", "Additional projects"].map((label, index) => {
+          const group = visible.filter(project => Boolean(project.featured) === (index === 0));
+          return group.length > 0 && (
+            <div key={label} className="project-collection">
+              <h3 className="collection-title">{label}</h3>
+              <div className="project-grid">
+                {group.map(project => <ProjectCard key={project.title} project={project} onSelect={onSelectProject} />)}
+              </div>
+            </div>
+          );
+        })
       ) : (
         <div className="empty-projects">
           <Icon name="search" size={25} />

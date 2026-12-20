@@ -22,7 +22,7 @@ export default function Contact() {
         <div>
           <p className="eyebrow section-kicker">Get in touch</p>
           <h2 id="contact-title" tabIndex={-1}>Let’s <em>talk.</em></h2>
-          <p>Open to software engineering roles and collaborations.</p>
+          <p>Based in Rawalpindi, Pakistan. Open to junior Forward Deployed Engineer, Software Engineer, Full-Stack Developer and junior AI Engineer roles.</p>
           <div className="contact-actions">
             <a className="button button-primary" href={emailLink}>
               <Icon name="mail" size={19} /> Send an email

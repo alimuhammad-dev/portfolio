@@ -2,6 +2,7 @@ import { useState } from "react";
 import { profile } from "../data.js";
 import EngineeringStack from "./EngineeringStack.jsx";
 import Icon from "./Icon.jsx";
+import ResumeLink from "./ResumeLink.jsx";
 
 export default function Hero() {
   const [labOpen, setLabOpen] = useState(false);
@@ -11,20 +12,25 @@ export default function Hero() {
       <div className="hero-copy">
         <p className="eyebrow hero-kicker">
           <span className="status-dot" aria-hidden="true" />
-          Software Engineer <span className="kicker-divider" aria-hidden="true" /> Pakistan
+          Rawalpindi, Pakistan
         </p>
         <h1 id="hero-title">
           Ali Muhammad <em>Saeed<span>.</span></em>
         </h1>
+        <p className="hero-role">Software Engineer | Forward Deployed Engineer Trainee</p>
         <p className="hero-description">
-          I build React interfaces and Python APIs backed by PostgreSQL.
-          I’m currently learning to integrate AI.
+          I build full-stack applications and AI-powered tools that solve business problems. Currently training as a Forward Deployed Engineer at Edversity.
         </p>
+        <p className="hero-tools">Python · FastAPI · React · PostgreSQL · Applied AI</p>
         <div className="actions">
           <a className="button button-primary" href="#work">
-            Explore my work <Icon name="arrowDown" size={17} />
+            Explore Projects <Icon name="arrowDown" size={17} />
           </a>
-          <a className="button button-secondary" href={profile.github} target="_blank" rel="noopener">
+          <ResumeLink className="button button-secondary">Download Resume <Icon name="download" size={16} /></ResumeLink>
+        </div>
+        <div className="hero-links">
+          <a href="#contact">Contact Me <Icon name="arrowDown" size={16} /></a>
+          <a href={profile.github} target="_blank" rel="noopener">
             GitHub <Icon name="arrowUpRight" size={17} />
           </a>
         </div>

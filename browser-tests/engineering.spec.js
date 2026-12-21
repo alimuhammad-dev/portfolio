@@ -40,10 +40,11 @@ test("résumé links download the bundled PDF and local assets load cleanly", as
   await expect(links).toHaveCount(3);
   const expected = await readFile(new URL("../assets/resume.pdf", import.meta.url));
   for (const link of await links.all()) {
+    await expect(link).toHaveAttribute("href", /\/Ali_Muhammad_Saeed_Resume\.pdf$/);
     const pending = page.waitForEvent("download");
     await link.click();
     const download = await pending;
-    expect(download.suggestedFilename()).toBe("Ali-Muhammad-Saeed-Resume.pdf");
+    expect(download.suggestedFilename()).toBe("Ali_Muhammad_Saeed_Resume.pdf");
     expect(await readFile(await download.path())).toEqual(expected);
   }
   for (const img of await page.locator("img").all()) {
